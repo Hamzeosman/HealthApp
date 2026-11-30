@@ -40,8 +40,12 @@ namespace Mintakt.API.Controllers
         /// userId matchar JWT-claim och returnerar NotFound() vid mismatch
         /// (samma IDOR-skydd som GetById).
         /// 
-        /// Fortfarande [Obsolete] — behålls för bakåtkompatibilitet med Blazor-frontend
-        /// tills frontend migrerats till /me-endpointen i PR B.
+        /// Fortfarande [Obsolete] — alla kända anropare är verifierade:
+        /// frontend-grep i HealthApp.Client visade 0 träffar, och Python-pipelines
+        /// använder en separat user_progress-tabell i egen databas (bekräftat
+        /// av dataingenjör). Planerad borttagning i egen PR tillsammans med hela
+        /// UserProgress-modellen (BodyMeasurement är efterträdare och täcker
+        /// samma fält plus MuscleMassKg).
         /// </summary>
         [HttpGet("user/{userId}")]
         [Obsolete("Använd GET /api/userprogress/me — user-ID läses från JWT")]
